@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <title>Hack Computer - Box.hack Visual Simulator (K=63)</title>
+  <title>Hack Computer - Box.hack Visual Simulator (Shreya Chauhan, K=63)</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -15,18 +14,8 @@
       flex-direction: column;
       align-items: center;
     }
-
-    h1 {
-      margin: 0 0 10px 0;
-      color: #89b4fa;
-    }
-
-    .subtitle {
-      color: #a6adc8;
-      margin-bottom: 20px;
-      font-size: 14px;
-    }
-
+    h1 { margin: 0 0 10px 0; color: #89b4fa; }
+    .subtitle { color: #a6adc8; margin-bottom: 20px; font-size: 14px; }
     .badge {
       display: inline-block;
       background: #313244;
@@ -36,33 +25,29 @@
       font-weight: bold;
       margin-right: 8px;
     }
-
     .main-container {
       display: flex;
       gap: 20px;
       max-width: 1200px;
       width: 100%;
     }
-
     .screen-card {
       background: #181825;
       padding: 20px;
       border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
       display: flex;
       flex-direction: column;
       align-items: center;
     }
-
     canvas {
       border: 3px solid #45475a;
       background: #ffffff;
       image-rendering: pixelated;
       width: 512px;
       height: 256px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
     }
-
     .info-card {
       background: #181825;
       padding: 20px;
@@ -72,7 +57,6 @@
       flex-direction: column;
       gap: 12px;
     }
-
     .info-row {
       display: flex;
       justify-content: space-between;
@@ -80,17 +64,8 @@
       padding-bottom: 6px;
       font-size: 14px;
     }
-
-    .info-label {
-      color: #a6adc8;
-    }
-
-    .info-val {
-      font-family: monospace;
-      font-weight: bold;
-      color: #a6e3a1;
-    }
-
+    .info-label { color: #a6adc8; }
+    .info-val { font-family: monospace; font-weight: bold; color: #a6e3a1; }
     .btn-key {
       background: #89b4fa;
       color: #11111b;
@@ -105,13 +80,10 @@
       margin-top: 15px;
       width: 100%;
     }
-
-    .btn-key:active,
-    .btn-key.pressed {
+    .btn-key:active, .btn-key.pressed {
       background: #fab387;
       transform: scale(0.98);
     }
-
     .instructions-box {
       margin-top: 15px;
       background: #313244;
@@ -122,7 +94,6 @@
     }
   </style>
 </head>
-
 <body>
 
   <h1>Hack Computer Screen Simulator</h1>
@@ -130,7 +101,7 @@
     <span class="badge">Student: Shreya Chauhan</span>
     <span class="badge">Roll: 2501730363</span>
     <span class="badge">K = 63</span>
-    <span class="badge">Target: Row 63 (Addr 18400), 64px Wide, 20 Rows High</span>
+    <span class="badge">Target: Row 63 (Addr 18400), 64px Wide (4 Words), 20 Rows High</span>
   </div>
 
   <div class="main-container">
@@ -142,35 +113,27 @@
         <ul>
           <li>Press and hold any key: <code>RAM[24576] != 0</code> &rarr; Box draws in black (<code>-1</code>).</li>
           <li>Release key: <code>RAM[24576] == 0</code> &rarr; Box clears (<code>0</code>).</li>
-          <li>Box starts at <strong>Row 63 (Y=63)</strong>, spans <strong>4 words (X=0 to 63)</strong>, height
-            <strong>20 rows (Y=63 to 82)</strong>.</li>
+          <li>Box starts at <strong>Row 63 (Y=63)</strong>, spans <strong>4 words (X=0 to 63)</strong>, height <strong>20 rows (Y=63 to 82)</strong>.</li>
         </ul>
       </div>
     </div>
 
     <div class="info-card">
       <h3>Live Emulator Diagnostics</h3>
-      <div class="info-row"><span class="info-label">Keyboard RAM[24576]:</span><span id="statKbd" class="info-val">0
-          (Released)</span></div>
-      <div class="info-row"><span class="info-label">Box State:</span><span id="statBox" class="info-val">Cleared</span>
-      </div>
-      <div class="info-row"><span class="info-label">Start Screen Address:</span><span class="info-val">18400 (Row
-          63)</span></div>
-      <div class="info-row"><span class="info-label">End Row Address:</span><span class="info-val">19008 (Row 82)</span>
-      </div>
-      <div class="info-row"><span class="info-label">Box Dimensions:</span><span class="info-val">64 px (4 words)
-          &times; 20 rows</span></div>
-      <div class="info-row"><span class="info-label">Cycles Executed:</span><span id="statCycles"
-          class="info-val">0</span></div>
+      <div class="info-row"><span class="info-label">Keyboard RAM[24576]:</span><span id="statKbd" class="info-val">0 (Released)</span></div>
+      <div class="info-row"><span class="info-label">Box State:</span><span id="statBox" class="info-val">Cleared</span></div>
+      <div class="info-row"><span class="info-label">Start Screen Address:</span><span class="info-val">18400 (Row 63)</span></div>
+      <div class="info-row"><span class="info-label">End Row Address:</span><span class="info-val">19008 (Row 82)</span></div>
+      <div class="info-row"><span class="info-label">Box Dimensions:</span><span class="info-val">64 px (4 words) &times; 20 rows</span></div>
+      <div class="info-row"><span class="info-label">Cycles Executed:</span><span id="statCycles" class="info-val">0</span></div>
       <div class="info-row"><span class="info-label">D Register:</span><span id="statD" class="info-val">0</span></div>
       <div class="info-row"><span class="info-label">A Register:</span><span id="statA" class="info-val">0</span></div>
-      <div class="info-row"><span class="info-label">PC (Program Counter):</span><span id="statPC"
-          class="info-val">0</span></div>
+      <div class="info-row"><span class="info-label">PC (Program Counter):</span><span id="statPC" class="info-val">0</span></div>
     </div>
   </div>
 
   <script>
-    // Embedded Box.hack instructions
+    // Embedded Box.hack instructions for K=63 (Shreya Chauhan)
     const CODE = [
       "0110000000000000", "1111110000010000", "0000000000001000", "1110001100000010",
       "0000000000010000", "1110111010001000", "0000000000001010", "1110101010000111",
@@ -233,7 +196,7 @@
       const nx = instr[5] === '1';
       const zy = instr[6] === '1';
       const ny = instr[7] === '1';
-      const f = instr[8] === '1';
+      const f  = instr[8] === '1';
       const no = instr[9] === '1';
 
       const d1 = instr[10] === '1'; // A
@@ -326,5 +289,4 @@
     requestAnimationFrame(loop);
   </script>
 </body>
-
 </html>

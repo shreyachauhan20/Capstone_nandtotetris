@@ -1,5 +1,6 @@
 """
 assembler.py - Two-pass Hack Assembler in Python 3
+Author: Shreya Chauhan (Roll Number: 2501730363, K=63)
 Translates Hack assembly (.asm) into Hack machine code (.hack).
 
 Extra Feature (K=63, 63 mod 3 = 0):
@@ -110,7 +111,7 @@ def clean_line(line):
 def assemble(asm_filepath):
     """
     Assembles a Hack .asm file into 16-bit binary .hack instructions.
-    Also creates symbols.txt recording all user labels and variables.
+    Implements extra feature for K mod 3 = 0: saves symbols.txt.
     """
     # Initialize symbol table with predefined symbols
     symbol_table = get_predefined_symbols()
@@ -225,7 +226,6 @@ def assemble(asm_filepath):
     # EXTRA FEATURE (Roll K=63, 63 mod 3 = 0):
     # Save all labels and variables with their addresses in symbols.txt
     # ---------------------------------------------------------
-    # Write symbols.txt in the same directory as the assembled file or current dir
     out_dir = os.path.dirname(asm_filepath) or "."
     symbols_filepath = os.path.join(out_dir, "symbols.txt")
 
