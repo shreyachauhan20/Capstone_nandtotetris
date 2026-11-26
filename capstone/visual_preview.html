@@ -66,6 +66,39 @@
     }
     .info-label { color: #a6adc8; }
     .info-val { font-family: monospace; font-weight: bold; color: #a6e3a1; }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .btn-action {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-pause {
+      background: #f38ba8;
+      color: #11111b;
+    }
+    .btn-pause.paused {
+      background: #a6e3a1;
+      color: #11111b;
+    }
+    .btn-lock {
+      background: #fab387;
+      color: #11111b;
+    }
+    .btn-lock.locked {
+      background: #cba6f7;
+      color: #11111b;
+    }
     .btn-key {
       background: #89b4fa;
       color: #11111b;
@@ -107,21 +140,31 @@
   <div class="main-container">
     <div class="screen-card">
       <canvas id="screen" width="512" height="256"></canvas>
+      
       <button id="keyBtn" class="btn-key">Hold Down Key (Or Press Any Key On Keyboard)</button>
+
+      <div class="btn-row">
+        <button id="pauseBtn" class="btn-action btn-pause">⏸ Pause Simulator (P)</button>
+        <button id="lockBtn" class="btn-action btn-lock">🔒 Lock Box Drawn (L)</button>
+      </div>
+
       <div class="instructions-box">
-        <strong>How it works:</strong>
+        <strong>Controls & Keyboard Shortcuts:</strong>
         <ul>
-          <li>Press and hold any key: <code>RAM[24576] != 0</code> &rarr; Box draws in black (<code>-1</code>).</li>
-          <li>Release key: <code>RAM[24576] == 0</code> &rarr; Box clears (<code>0</code>).</li>
-          <li>Box starts at <strong>Row 63 (Y=63)</strong>, spans <strong>4 words (X=0 to 63)</strong>, height <strong>20 rows (Y=63 to 82)</strong>.</li>
+          <li><strong>Hold Any Key:</strong> <code>RAM[24576] != 0</code> &rarr; Box draws in black (<code>-1</code>).</li>
+          <li><strong>Release Key:</strong> <code>RAM[24576] == 0</code> &rarr; Box clears (<code>0</code>).</li>
+          <li><strong>Pause Button (or press 'P'):</strong> Freezes the screen and CPU execution.</li>
+          <li><strong>Lock Box Button (or press 'L'):</strong> Keeps the box permanently drawn for screenshots without holding any key!</li>
         </ul>
       </div>
     </div>
 
     <div class="info-card">
       <h3>Live Emulator Diagnostics</h3>
+      <div class="info-row"><span class="info-label">Simulator Status:</span><span id="statStatus" class="info-val" style="color:#a6e3a1;">Running ▶</span></div>
       <div class="info-row"><span class="info-label">Keyboard RAM[24576]:</span><span id="statKbd" class="info-val">0 (Released)</span></div>
       <div class="info-row"><span class="info-label">Box State:</span><span id="statBox" class="info-val">Cleared</span></div>
+      <div class="info-row"><span class="info-label">Key Lock:</span><span id="statLock" class="info-val">Unlocked</span></div>
       <div class="info-row"><span class="info-label">Start Screen Address:</span><span class="info-val">18400 (Row 63)</span></div>
       <div class="info-row"><span class="info-label">End Row Address:</span><span class="info-val">19008 (Row 82)</span></div>
       <div class="info-row"><span class="info-label">Box Dimensions:</span><span class="info-val">64 px (4 words) &times; 20 rows</span></div>
@@ -158,6 +201,8 @@
     let A = 0;
     let totalCycles = 0;
     let keyPressedCode = 0;
+    let isPaused = false;
+    let isLocked = false;
 
     const canvas = document.getElementById('screen');
     const ctx = canvas.getContext('2d');
@@ -248,43 +293,99 @@
 
     // Main animation loop
     function loop() {
-      RAM[24576] = keyPressedCode;
+      if (!isPaused) {
+        const effectiveKey = isLocked ? 65 : keyPressedCode;
+        RAM[24576] = effectiveKey;
 
-      // Run multiple cycles per frame for responsiveness
-      for (let i = 0; i < 500; i++) {
-        step();
+        // Run multiple cycles per frame for responsiveness
+        for (let i = 0; i < 500; i++) {
+          step();
+        }
+
+        renderScreen();
+
+        // Update UI stats
+        const isKeyPressed = effectiveKey !== 0;
+        document.getElementById('statKbd').textContent = isKeyPressed ? `${effectiveKey} (Pressed)` : "0 (Released)";
+        document.getElementById('statKbd').style.color = isKeyPressed ? "#f38ba8" : "#a6e3a1";
+        document.getElementById('statBox').textContent = RAM[18400] === -1 ? "Visible (Black)" : "Cleared (White)";
+        document.getElementById('statCycles').textContent = totalCycles.toLocaleString();
+        document.getElementById('statD').textContent = D;
+        document.getElementById('statA').textContent = A;
+        document.getElementById('statPC').textContent = PC;
       }
-
-      renderScreen();
-
-      // Update UI stats
-      document.getElementById('statKbd').textContent = keyPressedCode ? `${keyPressedCode} (Pressed)` : "0 (Released)";
-      document.getElementById('statKbd').style.color = keyPressedCode ? "#f38ba8" : "#a6e3a1";
-      document.getElementById('statBox').textContent = RAM[18400] === -1 ? "Visible (Black)" : "Cleared (White)";
-      document.getElementById('statCycles').textContent = totalCycles.toLocaleString();
-      document.getElementById('statD').textContent = D;
-      document.getElementById('statA').textContent = A;
-      document.getElementById('statPC').textContent = PC;
 
       requestAnimationFrame(loop);
     }
 
+    // Toggle Pause
+    function togglePause() {
+      isPaused = !isPaused;
+      const pauseBtn = document.getElementById('pauseBtn');
+      const statStatus = document.getElementById('statStatus');
+      if (isPaused) {
+        pauseBtn.textContent = "▶ Resume Simulator (P)";
+        pauseBtn.classList.add('paused');
+        statStatus.textContent = "Paused ⏸";
+        statStatus.style.color = "#fab387";
+      } else {
+        pauseBtn.textContent = "⏸ Pause Simulator (P)";
+        pauseBtn.classList.remove('paused');
+        statStatus.textContent = "Running ▶";
+        statStatus.style.color = "#a6e3a1";
+      }
+    }
+
+    // Toggle Lock Key
+    function toggleLock() {
+      isLocked = !isLocked;
+      const lockBtn = document.getElementById('lockBtn');
+      const statLock = document.getElementById('statLock');
+      if (isLocked) {
+        lockBtn.textContent = "🔓 Unlock Box (L)";
+        lockBtn.classList.add('locked');
+        statLock.textContent = "Locked ON 🔒";
+        statLock.style.color = "#cba6f7";
+      } else {
+        lockBtn.textContent = "🔒 Lock Box Drawn (L)";
+        lockBtn.classList.remove('locked');
+        statLock.textContent = "Unlocked";
+        statLock.style.color = "#a6adc8";
+      }
+    }
+
+    document.getElementById('pauseBtn').addEventListener('click', togglePause);
+    document.getElementById('lockBtn').addEventListener('click', toggleLock);
+
     // Event listeners for keyboard
     window.addEventListener('keydown', (e) => {
-      keyPressedCode = e.keyCode || 65;
-      document.getElementById('keyBtn').classList.add('pressed');
+      if (e.key === 'p' || e.key === 'P') {
+        togglePause();
+        return;
+      }
+      if (e.key === 'l' || e.key === 'L') {
+        toggleLock();
+        return;
+      }
+      if (!isLocked) {
+        keyPressedCode = e.keyCode || 65;
+        document.getElementById('keyBtn').classList.add('pressed');
+      }
     });
 
-    window.addEventListener('keyup', () => {
-      keyPressedCode = 0;
-      document.getElementById('keyBtn').classList.remove('pressed');
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'p' || e.key === 'P' || e.key === 'l' || e.key === 'L') return;
+      if (!isLocked) {
+        keyPressedCode = 0;
+        document.getElementById('keyBtn').classList.remove('pressed');
+      }
     });
 
     const btn = document.getElementById('keyBtn');
-    btn.addEventListener('mousedown', () => { keyPressedCode = 65; btn.classList.add('pressed'); });
-    window.addEventListener('mouseup', () => { keyPressedCode = 0; btn.classList.remove('pressed'); });
-    btn.addEventListener('touchstart', (e) => { e.preventDefault(); keyPressedCode = 65; btn.classList.add('pressed'); });
-    window.addEventListener('touchend', () => { keyPressedCode = 0; btn.classList.remove('pressed'); });
+    btn.addEventListener('mousedown', () => { if (!isLocked) { keyPressedCode = 65; btn.classList.add('pressed'); } });
+    window.addEventListener('mouseup', () => { if (!isLocked) { keyPressedCode = 0; btn.classList.remove('pressed'); } });
+    btn.addEventListener('touchstart', (e) => { e.preventDefault(); if (!isLocked) { keyPressedCode = 65; btn.classList.add('pressed'); } });
+    window.addEventListener('touchend', () => { if (!isLocked) { keyPressedCode = 0; btn.classList.remove('pressed'); } });
 
     requestAnimationFrame(loop);
   </script>
