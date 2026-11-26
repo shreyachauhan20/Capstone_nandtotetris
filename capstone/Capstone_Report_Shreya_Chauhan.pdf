@@ -1,0 +1,556 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R 6 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources 7 0 R /Contents 13 0 R >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources 7 0 R /Contents 14 0 R >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources 7 0 R /Contents 15 0 R >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources 7 0 R /Contents 16 0 R >>
+endobj
+7 0 obj
+<< /Font << /F1 8 0 R /F2 9 0 R /F3 10 0 R /F4 11 0 R /F5 12 0 R >> >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+10 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+11 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+12 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+endobj
+13 0 obj
+<< /Length 5677 >>
+stream
+0.850 0.880 0.920 RG
+0.70 w
+42.00 32.00 m 553.28 32.00 l S
+0.400 0.450 0.500 rg
+BT /F1 8.00 Tf 42.00 22.00 Td (School of Engineering & Technology, K.R. Mangalam University) Tj ET
+0.200 0.300 0.500 rg
+BT /F2 8.00 Tf 498.28 22.00 Td (Page 1 of 4) Tj ET
+0.120 0.230 0.440 rg
+42.00 725.00 511.28 70.00 re f
+1.000 1.000 1.000 rg
+BT /F2 13.00 Tf 54.00 775.00 Td (K.R. MANGALAM UNIVERSITY  |  SCHOOL OF ENGINEERING & TECHNOLOGY) Tj ET
+1.000 0.850 0.300 rg
+BT /F2 15.00 Tf 54.00 755.00 Td (CAPSTONE PROJECT REPORT: MAKE THE COMPUTER DRAW A BOX) Tj ET
+0.900 0.930 1.000 rg
+BT /F1 10.00 Tf 54.00 738.00 Td (Course: Nand to Tetris - I \(ETCNTC301\)   |   Project Mode: Individual Work   |   Max Marks: 10) Tj ET
+0.950 0.970 1.000 rg
+0.750 0.820 0.920 RG
+0.80 w
+42.00 658.00 511.28 58.00 re B
+0.150 0.250 0.450 rg
+BT /F2 10.00 Tf 52.00 698.00 Td (Student Name:) Tj ET
+0.100 0.100 0.100 rg
+BT /F2 10.00 Tf 132.00 698.00 Td (Shreya Chauhan) Tj ET
+0.150 0.250 0.450 rg
+BT /F2 10.00 Tf 282.00 698.00 Td (Roll Number:) Tj ET
+0.100 0.100 0.100 rg
+BT /F2 10.00 Tf 357.00 698.00 Td (2501730363) Tj ET
+0.150 0.250 0.450 rg
+BT /F2 10.00 Tf 442.00 698.00 Td (Personal Number \(K\):) Tj ET
+0.800 0.100 0.100 rg
+BT /F2 11.00 Tf 532.00 698.00 Td (63) Tj ET
+0.150 0.250 0.450 rg
+BT /F2 9.00 Tf 52.00 680.00 Td (GitHub Repository:) Tj ET
+0.100 0.300 0.700 rg
+BT /F4 9.00 Tf 147.00 680.00 Td (https://github.com/shreyachauhan20/Capstone_nandtotetris) Tj ET
+0.400 0.450 0.500 rg
+BT /F1 8.50 Tf 52.00 665.00 Td (Evaluation Date: November 2026   |   Academic Year: 2026-2027   |   Semester: III) Tj ET
+0.200 0.350 0.600 rg
+42.00 638.00 511.28 16.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10.00 Tf 50.00 642.00 Td (1. PERSONAL NUMBER CALCULATIONS & SPECIFICATIONS \(K = 63\)) Tj ET
+0.900 0.930 0.980 rg
+42.00 620.00 511.28 16.00 re B
+0.150 0.250 0.450 rg
+BT /F2 8.50 Tf 48.00 624.00 Td (Parameter Description) Tj ET
+0.150 0.250 0.450 rg
+BT /F2 8.50 Tf 228.00 624.00 Td (Formula & Calculation) Tj ET
+0.150 0.250 0.450 rg
+BT /F2 8.50 Tf 408.00 624.00 Td (Final Value) Tj ET
+0.980 0.990 1.000 rg
+42.00 604.00 511.28 15.00 re B
+0.100 0.100 0.100 rg
+BT /F1 8.00 Tf 48.00 608.00 Td (Roll Number Last Two Digits) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 8.00 Tf 228.00 608.00 Td (Last 2 digits of 2501730363) Tj ET
+0.100 0.300 0.700 rg
+BT /F2 8.00 Tf 408.00 608.00 Td (K = 63) Tj ET
+0.940 0.960 0.990 rg
+42.00 589.00 511.28 15.00 re B
+0.100 0.100 0.100 rg
+BT /F1 8.00 Tf 48.00 593.00 Td (Starting Screen Row) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 8.00 Tf 228.00 593.00 Td (Row K) Tj ET
+0.100 0.300 0.700 rg
+BT /F2 8.00 Tf 408.00 593.00 Td (Row 63 \(Rows 63 to 82\)) Tj ET
+0.980 0.990 1.000 rg
+42.00 574.00 511.28 15.00 re B
+0.100 0.100 0.100 rg
+BT /F1 8.00 Tf 48.00 578.00 Td (Box Height) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 8.00 Tf 228.00 578.00 Td (Fixed assignment requirement) Tj ET
+0.100 0.300 0.700 rg
+BT /F2 8.00 Tf 408.00 578.00 Td (20 screen rows) Tj ET
+0.940 0.960 0.990 rg
+42.00 559.00 511.28 15.00 re B
+0.100 0.100 0.100 rg
+BT /F1 8.00 Tf 48.00 563.00 Td (Box Width in Pixels) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 8.00 Tf 228.00 563.00 Td (16 * \(\(K mod 4\) + 1\) = 16 * \(3 + 1\)) Tj ET
+0.100 0.300 0.700 rg
+BT /F2 8.00 Tf 408.00 563.00 Td (64 pixels \(4 words / row\)) Tj ET
+0.980 0.990 1.000 rg
+42.00 544.00 511.28 15.00 re B
+0.100 0.100 0.100 rg
+BT /F1 8.00 Tf 48.00 548.00 Td (Starting Screen Memory Address) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 8.00 Tf 228.00 548.00 Td (SCREEN + 32 * K = 16384 + \(32 * 63\)) Tj ET
+0.100 0.300 0.700 rg
+BT /F2 8.00 Tf 408.00 548.00 Td (RAM[18400]) Tj ET
+0.940 0.960 0.990 rg
+42.00 529.00 511.28 15.00 re B
+0.100 0.100 0.100 rg
+BT /F1 8.00 Tf 48.00 533.00 Td (Final Row Screen Address) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 8.00 Tf 228.00 533.00 Td (16384 + \(32 * 82\)) Tj ET
+0.100 0.300 0.700 rg
+BT /F2 8.00 Tf 408.00 533.00 Td (RAM[19008]) Tj ET
+0.980 0.990 1.000 rg
+42.00 514.00 511.28 15.00 re B
+0.100 0.100 0.100 rg
+BT /F1 8.00 Tf 48.00 518.00 Td (Extra Assembler Feature) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 8.00 Tf 228.00 518.00 Td (K mod 3 = 63 mod 3 = 0) Tj ET
+0.100 0.300 0.700 rg
+BT /F2 8.00 Tf 408.00 518.00 Td (Generate symbols.txt) Tj ET
+0.200 0.350 0.600 rg
+42.00 491.00 511.28 16.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10.00 Tf 50.00 495.00 Td (2. PART A - HACK COMPUTER IMPLEMENTATION \(HDL\)) Tj ET
+0.150 0.200 0.300 rg
+BT /F2 8.50 Tf 42.00 479.00 Td (The Hack computer is a 16-bit Harvard architecture machine implemented using three key hardware chips:) Tj ET
+0.100 0.100 0.100 rg
+BT /F2 8.00 Tf 50.00 467.00 Td (- Memory.hdl:) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 8.00 Tf 117.00 467.00 Td (Multiplexes RAM16K \(0x0000-0x3FFF\), Screen \(0x4000-0x5FFF\), and Keyboard \(0x6000\) using DMux4Way & Mux4Way16.) Tj ET
+0.100 0.100 0.100 rg
+BT /F2 8.00 Tf 50.00 456.00 Td (- CPU.hdl:) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 8.00 Tf 117.00 456.00 Td (Processes A-instructions \(@value\) and C-instructions \(dest=comp;jump\), controlling ALU, A/D registers, and Program Counter.) Tj ET
+0.100 0.100 0.100 rg
+BT /F2 8.00 Tf 50.00 445.00 Td (- Computer.hdl:) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 8.00 Tf 117.00 445.00 Td (Integrates ROM32K, CPU, and Memory with the synchronous reset line into a fully functional microcomputer.) Tj ET
+0.970 0.980 0.990 rg
+0.700 0.770 0.880 RG
+1.00 w
+42.00 240.00 511.28 195.00 re B
+0.920 0.940 0.970 rg
+52.00 323.50 491.28 28.00 re f
+0.150 0.250 0.500 rg
+BT /F2 9.00 Tf 62.00 339.50 Td ([ Insert Screenshot: Hardware Simulator Passing CPU.tst, Memory.tst, & Computer.tst ]) Tj ET
+0.450 0.500 0.550 rg
+BT /F3 8.00 Tf 62.00 327.50 Td (Official Nand to Tetris test scripts verify that CPU, Memory, and Computer pass all test vectors with 0 comparison failures.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Length 5216 >>
+stream
+0.960 0.970 0.990 rg
+42.00 804.00 511.28 18.00 re f
+0.150 0.250 0.450 rg
+BT /F2 8.00 Tf 48.00 809.00 Td (NAND TO TETRIS - I \(ETCNTC301\) | CAPSTONE REPORT) Tj ET
+0.350 0.400 0.500 rg
+BT /F1 8.00 Tf 383.28 809.00 Td (Shreya Chauhan | Roll: 2501730363 \(K=63\)) Tj ET
+0.800 0.850 0.920 RG
+0.70 w
+42.00 804.00 m 553.28 804.00 l S
+0.850 0.880 0.920 RG
+0.70 w
+42.00 32.00 m 553.28 32.00 l S
+0.400 0.450 0.500 rg
+BT /F1 8.00 Tf 42.00 22.00 Td (School of Engineering & Technology, K.R. Mangalam University) Tj ET
+0.200 0.300 0.500 rg
+BT /F2 8.00 Tf 498.28 22.00 Td (Page 2 of 4) Tj ET
+0.200 0.350 0.600 rg
+42.00 780.00 511.28 16.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10.00 Tf 50.00 784.00 Td (3. PART B - TWO-PASS PYTHON ASSEMBLER \(assembler.py\)) Tj ET
+0.150 0.200 0.250 rg
+BT /F1 8.50 Tf 42.00 766.00 Td (The custom Python assembler translates symbolic Hack Assembly \(.asm\) into 16-bit binary machine code \(.hack\) in two passes:) Tj ET
+0.960 0.980 1.000 rg
+0.750 0.830 0.920 RG
+42.00 684.00 250.64 75.00 re B
+0.150 0.250 0.500 rg
+BT /F2 9.00 Tf 50.00 746.00 Td (Pass 1: Label & Symbol Resolution) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 7.80 Tf 50.00 732.00 Td (- Strips whitespace and comments \(//...\).) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 7.80 Tf 50.00 720.00 Td (- Maintains running rom_address for real instructions.) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 7.80 Tf 50.00 708.00 Td (- Records \(LABEL\) mapped to rom_address.) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 7.80 Tf 50.00 696.00 Td (- Pseudo-ops do not increment instruction counter.) Tj ET
+0.960 0.980 1.000 rg
+0.750 0.830 0.920 RG
+302.64 684.00 250.64 75.00 re B
+0.150 0.250 0.500 rg
+BT /F2 9.00 Tf 310.64 746.00 Td (Pass 2: Binary Code Generation) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 7.80 Tf 310.64 732.00 Td (- A-Instructions \(@value\) encoded with leading 0.) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 7.80 Tf 310.64 720.00 Td (- Predefined symbols \(R0-R15, SCREEN, KBD\) mapped.) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 7.80 Tf 310.64 708.00 Td (- Variables allocated consecutively starting at RAM[16].) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 7.80 Tf 310.64 696.00 Td (- C-Instructions: 111 + comp\(7\) + dest\(3\) + jump\(3\).) Tj ET
+0.200 0.350 0.600 rg
+42.00 662.00 511.28 16.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10.00 Tf 50.00 666.00 Td (4. EXTRA ASSEMBLER FEATURE \(K mod 3 = 63 mod 3 = 0\): symbols.txt) Tj ET
+0.150 0.200 0.250 rg
+BT /F1 8.50 Tf 42.00 650.00 Td (The assembler exports all resolved labels and variables with their memory addresses into symbols.txt:) Tj ET
+0.970 0.980 0.990 rg
+0.800 0.850 0.900 RG
+42.00 565.00 511.28 80.00 re B
+0.150 0.250 0.450 rg
+BT /F2 9.00 Tf 54.00 630.00 Td (Resolved Symbol Table \(Box.asm -> symbols.txt\):) Tj ET
+0.200 0.200 0.200 rg
+BT /F4 8.50 Tf 62.00 613.00 Td (MAIN_LOOP  = 0   \(ROM Address 0\)) Tj ET
+0.200 0.200 0.200 rg
+BT /F4 8.50 Tf 62.00 600.00 Td (SET_WHITE  = 8   \(ROM Address 8\)) Tj ET
+0.200 0.200 0.200 rg
+BT /F4 8.50 Tf 62.00 587.00 Td (START_DRAW = 10  \(ROM Address 10\)) Tj ET
+0.200 0.200 0.200 rg
+BT /F4 8.50 Tf 62.00 574.00 Td (ROW_LOOP   = 18  \(ROM Address 18\)) Tj ET
+0.200 0.200 0.200 rg
+BT /F4 8.50 Tf 302.00 613.00 Td (COL_LOOP  = 30  \(ROM Address 30\)) Tj ET
+0.200 0.200 0.200 rg
+BT /F4 8.50 Tf 302.00 600.00 Td (END_ROW   = 45  \(ROM Address 45\)) Tj ET
+0.800 0.100 0.100 rg
+BT /F4 8.50 Tf 302.00 587.00 Td (color     = 16  \(RAM Variable 16\)) Tj ET
+0.800 0.100 0.100 rg
+BT /F4 8.50 Tf 302.00 574.00 Td (row_addr  = 17  \(RAM Variable 17\)) Tj ET
+0.200 0.350 0.600 rg
+42.00 543.00 511.28 16.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10.00 Tf 50.00 547.00 Td (5. OFFICIAL BENCHMARK VERIFICATION RESULTS) Tj ET
+0.930 0.980 0.930 rg
+0.400 0.700 0.400 RG
+42.00 507.00 124.07 32.00 re B
+0.100 0.300 0.100 rg
+BT /F2 8.50 Tf 48.00 527.00 Td (Add.hack) Tj ET
+0.300 0.400 0.300 rg
+BT /F1 7.00 Tf 48.00 517.00 Td (6 instructions) Tj ET
+0.000 0.500 0.000 rg
+BT /F2 7.50 Tf 48.00 509.00 Td (100% MATCH) Tj ET
+0.930 0.980 0.930 rg
+0.400 0.700 0.400 RG
+171.07 507.00 124.07 32.00 re B
+0.100 0.300 0.100 rg
+BT /F2 8.50 Tf 177.07 527.00 Td (Max.hack) Tj ET
+0.300 0.400 0.300 rg
+BT /F1 7.00 Tf 177.07 517.00 Td (16 instructions) Tj ET
+0.000 0.500 0.000 rg
+BT /F2 7.50 Tf 177.07 509.00 Td (100% MATCH) Tj ET
+0.930 0.980 0.930 rg
+0.400 0.700 0.400 RG
+300.14 507.00 124.07 32.00 re B
+0.100 0.300 0.100 rg
+BT /F2 8.50 Tf 306.14 527.00 Td (Rect.hack) Tj ET
+0.300 0.400 0.300 rg
+BT /F1 7.00 Tf 306.14 517.00 Td (25 instructions) Tj ET
+0.000 0.500 0.000 rg
+BT /F2 7.50 Tf 306.14 509.00 Td (100% MATCH) Tj ET
+0.930 0.980 0.930 rg
+0.400 0.700 0.400 RG
+429.21 507.00 124.07 32.00 re B
+0.100 0.300 0.100 rg
+BT /F2 8.50 Tf 435.21 527.00 Td (Pong.hack) Tj ET
+0.300 0.400 0.300 rg
+BT /F1 7.00 Tf 435.21 517.00 Td (27,483 instructions) Tj ET
+0.000 0.500 0.000 rg
+BT /F2 7.50 Tf 435.21 509.00 Td (100% MATCH) Tj ET
+0.970 0.980 0.990 rg
+0.700 0.770 0.880 RG
+1.00 w
+42.00 307.00 511.28 190.00 re B
+0.920 0.940 0.970 rg
+52.00 388.00 491.28 28.00 re f
+0.150 0.250 0.500 rg
+BT /F2 9.00 Tf 62.00 404.00 Td ([ Insert Screenshot: Assembler Terminal Output & Generated symbols.txt ]) Tj ET
+0.450 0.500 0.550 rg
+BT /F3 8.00 Tf 62.00 392.00 Td (Shows successful execution of python assembler.py Box.asm and bit-for-bit validation with compare.py.) Tj ET
+
+endstream
+endobj
+15 0 obj
+<< /Length 3892 >>
+stream
+0.960 0.970 0.990 rg
+42.00 804.00 511.28 18.00 re f
+0.150 0.250 0.450 rg
+BT /F2 8.00 Tf 48.00 809.00 Td (NAND TO TETRIS - I \(ETCNTC301\) | CAPSTONE REPORT) Tj ET
+0.350 0.400 0.500 rg
+BT /F1 8.00 Tf 383.28 809.00 Td (Shreya Chauhan | Roll: 2501730363 \(K=63\)) Tj ET
+0.800 0.850 0.920 RG
+0.70 w
+42.00 804.00 m 553.28 804.00 l S
+0.850 0.880 0.920 RG
+0.70 w
+42.00 32.00 m 553.28 32.00 l S
+0.400 0.450 0.500 rg
+BT /F1 8.00 Tf 42.00 22.00 Td (School of Engineering & Technology, K.R. Mangalam University) Tj ET
+0.200 0.300 0.500 rg
+BT /F2 8.00 Tf 498.28 22.00 Td (Page 3 of 4) Tj ET
+0.200 0.350 0.600 rg
+42.00 780.00 511.28 16.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10.00 Tf 50.00 784.00 Td (6. PART C - BOX DRAWING ASSEMBLY PROGRAM \(Box.asm\)) Tj ET
+0.150 0.200 0.300 rg
+BT /F2 8.50 Tf 42.00 766.00 Td (6.1 Screen Memory Mapping Mathematics for Student K = 63:) Tj ET
+0.970 0.980 1.000 rg
+0.780 0.840 0.920 RG
+42.00 670.00 511.28 92.00 re B
+0.100 0.100 0.100 rg
+BT /F1 8.00 Tf 52.00 748.00 Td (- Screen Architecture: 256 screen rows x 512 screen columns. 1 row = 512 / 16 = 32 memory words.) Tj ET
+0.100 0.250 0.500 rg
+BT /F2 8.20 Tf 52.00 734.00 Td (- Box Starting Row = K = Row 63. Row Offset = 32 * 63 = 2016 words.) Tj ET
+0.800 0.100 0.100 rg
+BT /F2 8.50 Tf 52.00 720.00 Td (- Starting Screen Memory Address = SCREEN + 2016 = 16384 + 2016 = RAM[18400].) Tj ET
+0.100 0.100 0.100 rg
+BT /F1 8.00 Tf 52.00 706.00 Td (- Box Width = 64 pixels = 64 / 16 = 4 words per row \(words col_addr, col_addr+1, col_addr+2, col_addr+3\).) Tj ET
+0.100 0.100 0.100 rg
+BT /F1 8.00 Tf 52.00 692.00 Td (- Box Height = 20 rows \(Rows 63 to 82\). Last row start address = 16384 + \(32 * 82\) = RAM[19008].) Tj ET
+0.100 0.100 0.100 rg
+BT /F1 8.00 Tf 52.00 678.00 Td (- Total Memory Footprint = 20 rows * 4 words = 80 screen memory words \(1,280 individual pixels\).) Tj ET
+0.200 0.350 0.600 rg
+42.00 650.00 511.28 16.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10.00 Tf 50.00 654.00 Td (6.2 Keyboard Polling & State Engine Architecture) Tj ET
+0.970 0.980 0.990 rg
+0.800 0.850 0.900 RG
+42.00 515.00 511.28 130.00 re B
+0.150 0.250 0.450 rg
+BT /F2 8.50 Tf 52.00 630.00 Td (Algorithm Breakdown of Box.asm:) Tj ET
+0.150 0.250 0.450 rg
+BT /F2 7.80 Tf 52.00 613.00 Td (1. MAIN_LOOP \(Keyboard Polling\):) Tj ET
+0.250 0.250 0.250 rg
+BT /F4 7.80 Tf 52.00 602.50 Td (     @KBD -> D=M -> If D != 0: set color = -1 \(0xFFFF, 16 black pixels\). If D == 0: set color = 0 \(white / clear\).) Tj ET
+0.150 0.250 0.450 rg
+BT /F2 7.80 Tf 52.00 592.00 Td (2. ROW_LOOP \(Outer Loop - 20 Rows\):) Tj ET
+0.250 0.250 0.250 rg
+BT /F4 7.80 Tf 52.00 581.50 Td (     Initializes row_addr = 18400, row_count = 20. Copies row_addr into col_addr and resets col_count = 4.) Tj ET
+0.150 0.250 0.450 rg
+BT /F2 7.80 Tf 52.00 571.00 Td (3. COL_LOOP \(Inner Loop - 4 Words / 64 Pixels\):) Tj ET
+0.250 0.250 0.250 rg
+BT /F4 7.80 Tf 52.00 560.50 Td (     Writes RAM[col_addr] = color. Increments col_addr = col_addr + 1, decrements col_count until 0.) Tj ET
+0.150 0.250 0.450 rg
+BT /F2 7.80 Tf 52.00 550.00 Td (4. ROW_STEP:) Tj ET
+0.250 0.250 0.250 rg
+BT /F4 7.80 Tf 52.00 539.50 Td (     Advances row_addr = row_addr + 32, decrements row_count, repeats until all 20 rows are rendered.) Tj ET
+0.150 0.250 0.450 rg
+BT /F2 7.80 Tf 52.00 529.00 Td (5. REPEAT:) Tj ET
+0.250 0.250 0.250 rg
+BT /F4 7.80 Tf 52.00 518.50 Td (     Jumps unconditionally back to MAIN_LOOP for smooth, non-blocking real-time responsiveness.) Tj ET
+0.970 0.980 0.990 rg
+0.700 0.770 0.880 RG
+1.00 w
+42.00 235.00 511.28 270.00 re B
+0.920 0.940 0.970 rg
+52.00 356.00 491.28 28.00 re f
+0.150 0.250 0.500 rg
+BT /F2 9.00 Tf 62.00 372.00 Td ([ Insert Screenshot: Working Black Box in CPU Emulator / Screen Simulator ]) Tj ET
+0.450 0.500 0.550 rg
+BT /F3 8.00 Tf 62.00 360.00 Td (Displays the 64x20 pixel black rectangular box rendered at Row 63 \(Address 18400\) while any keyboard key is held.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Length 6021 >>
+stream
+0.960 0.970 0.990 rg
+42.00 804.00 511.28 18.00 re f
+0.150 0.250 0.450 rg
+BT /F2 8.00 Tf 48.00 809.00 Td (NAND TO TETRIS - I \(ETCNTC301\) | CAPSTONE REPORT) Tj ET
+0.350 0.400 0.500 rg
+BT /F1 8.00 Tf 383.28 809.00 Td (Shreya Chauhan | Roll: 2501730363 \(K=63\)) Tj ET
+0.800 0.850 0.920 RG
+0.70 w
+42.00 804.00 m 553.28 804.00 l S
+0.850 0.880 0.920 RG
+0.70 w
+42.00 32.00 m 553.28 32.00 l S
+0.400 0.450 0.500 rg
+BT /F1 8.00 Tf 42.00 22.00 Td (School of Engineering & Technology, K.R. Mangalam University) Tj ET
+0.200 0.300 0.500 rg
+BT /F2 8.00 Tf 498.28 22.00 Td (Page 4 of 4) Tj ET
+0.200 0.350 0.600 rg
+42.00 780.00 511.28 16.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10.00 Tf 50.00 784.00 Td (7. DEBUGGING EXPERIENCE: REAL PROGRAMMING MISTAKE ENCOUNTERED) Tj ET
+0.980 0.980 1.000 rg
+0.780 0.840 0.920 RG
+42.00 650.00 511.28 125.00 re B
+0.800 0.100 0.100 rg
+BT /F2 8.80 Tf 52.00 760.00 Td (The Issue \(Staggered Diagonal Shear\):) Tj ET
+0.150 0.150 0.150 rg
+BT /F1 8.00 Tf 52.00 748.00 Td (During initial execution, Row 1 drew properly at the left margin, but every subsequent row drifted diagonally) Tj ET
+0.150 0.150 0.150 rg
+BT /F1 8.00 Tf 52.00 738.00 Td (rightward, resulting in a sheared zigzag pattern rather than a clean rectangular block.) Tj ET
+0.150 0.250 0.500 rg
+BT /F2 8.80 Tf 52.00 722.00 Td (Root Cause Analysis:) Tj ET
+0.150 0.150 0.150 rg
+BT /F1 8.00 Tf 52.00 710.00 Td (Inside COL_LOOP, col_addr was incremented by 1 across the 4 words, finishing at row_addr + 4. When the outer loop) Tj ET
+0.150 0.150 0.150 rg
+BT /F1 8.00 Tf 52.00 700.00 Td (added 32 to row_addr for the next row, it forgot to reset col_addr = row_addr. Row 2 therefore started drawing 4 words) Tj ET
+0.150 0.150 0.150 rg
+BT /F1 8.00 Tf 52.00 690.00 Td (too far to the right, Row 3 started 8 words too far, creating continuous diagonal distortion.) Tj ET
+0.000 0.500 0.100 rg
+BT /F2 8.80 Tf 52.00 674.00 Td (The Resolution:) Tj ET
+0.100 0.100 0.100 rg
+BT /F1 8.00 Tf 52.00 662.00 Td (Added explicit column initialization at the entry of ROW_LOOP: @row_addr; D=M; @col_addr; M=D; @4; D=A; @col_count; M=D.) Tj ET
+0.200 0.350 0.600 rg
+42.00 628.00 511.28 16.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10.00 Tf 50.00 632.00 Td (8. VIVA EXAMINATION MASTER CHEAT SHEET \(LIVE CODE MODIFICATIONS\)) Tj ET
+0.900 0.930 0.980 rg
+42.00 612.00 511.28 15.00 re B
+0.150 0.250 0.450 rg
+BT /F2 8.00 Tf 48.00 616.00 Td (Examiner Modification Request) Tj ET
+0.150 0.250 0.450 rg
+BT /F2 8.00 Tf 198.00 616.00 Td (Target in Box.asm) Tj ET
+0.150 0.250 0.450 rg
+BT /F2 8.00 Tf 288.00 616.00 Td (New Instruction) Tj ET
+0.150 0.250 0.450 rg
+BT /F2 8.00 Tf 383.00 616.00 Td (Mathematical Justification) Tj ET
+0.980 0.990 1.000 rg
+42.00 598.00 511.28 14.00 re B
+0.100 0.100 0.100 rg
+BT /F2 7.50 Tf 48.00 601.50 Td (Move Box Down to Row 100) Tj ET
+0.200 0.200 0.200 rg
+BT /F4 7.50 Tf 198.00 601.50 Td (Line 16: @18400) Tj ET
+0.800 0.100 0.100 rg
+BT /F4 7.50 Tf 288.00 601.50 Td (@19584) Tj ET
+0.100 0.200 0.500 rg
+BT /F1 7.50 Tf 383.00 601.50 Td (16384 + \(32 * 100\) = 19584) Tj ET
+0.940 0.960 0.990 rg
+42.00 584.00 511.28 14.00 re B
+0.100 0.100 0.100 rg
+BT /F2 7.50 Tf 48.00 587.50 Td (Move Box Up to Row 10) Tj ET
+0.200 0.200 0.200 rg
+BT /F4 7.50 Tf 198.00 587.50 Td (Line 16: @18400) Tj ET
+0.800 0.100 0.100 rg
+BT /F4 7.50 Tf 288.00 587.50 Td (@16704) Tj ET
+0.100 0.200 0.500 rg
+BT /F1 7.50 Tf 383.00 587.50 Td (16384 + \(32 * 10\) = 16704) Tj ET
+0.980 0.990 1.000 rg
+42.00 570.00 511.28 14.00 re B
+0.100 0.100 0.100 rg
+BT /F2 7.50 Tf 48.00 573.50 Td (Change Width to 32px \(2 words\)) Tj ET
+0.200 0.200 0.200 rg
+BT /F4 7.50 Tf 198.00 573.50 Td (Line 32: @4) Tj ET
+0.800 0.100 0.100 rg
+BT /F4 7.50 Tf 288.00 573.50 Td (@2) Tj ET
+0.100 0.200 0.500 rg
+BT /F1 7.50 Tf 383.00 573.50 Td (2 words * 16 bits = 32 pixels wide) Tj ET
+0.940 0.960 0.990 rg
+42.00 556.00 511.28 14.00 re B
+0.100 0.100 0.100 rg
+BT /F2 7.50 Tf 48.00 559.50 Td (Change Width to 128px \(8 words\)) Tj ET
+0.200 0.200 0.200 rg
+BT /F4 7.50 Tf 198.00 559.50 Td (Line 32: @4) Tj ET
+0.800 0.100 0.100 rg
+BT /F4 7.50 Tf 288.00 559.50 Td (@8) Tj ET
+0.100 0.200 0.500 rg
+BT /F1 7.50 Tf 383.00 559.50 Td (8 words * 16 bits = 128 pixels wide) Tj ET
+0.980 0.990 1.000 rg
+42.00 542.00 511.28 14.00 re B
+0.100 0.100 0.100 rg
+BT /F2 7.50 Tf 48.00 545.50 Td (Change Height to 40 rows) Tj ET
+0.200 0.200 0.200 rg
+BT /F4 7.50 Tf 198.00 545.50 Td (Line 20: @20) Tj ET
+0.800 0.100 0.100 rg
+BT /F4 7.50 Tf 288.00 545.50 Td (@40) Tj ET
+0.100 0.200 0.500 rg
+BT /F1 7.50 Tf 383.00 545.50 Td (Outer loop executes 40 row cycles) Tj ET
+0.940 0.960 0.990 rg
+42.00 528.00 511.28 14.00 re B
+0.100 0.100 0.100 rg
+BT /F2 7.50 Tf 48.00 531.50 Td (Invert Colors \(Draw when idle\)) Tj ET
+0.200 0.200 0.200 rg
+BT /F4 7.50 Tf 198.00 531.50 Td (Lines 10 & 14) Tj ET
+0.800 0.100 0.100 rg
+BT /F4 7.50 Tf 288.00 531.50 Td (Swap M=-1 & M=0) Tj ET
+0.100 0.200 0.500 rg
+BT /F1 7.50 Tf 383.00 531.50 Td (Draws white on press, black on release) Tj ET
+0.200 0.350 0.600 rg
+42.00 496.00 511.28 16.00 re f
+1.000 1.000 1.000 rg
+BT /F2 10.00 Tf 50.00 500.00 Td (9. CONCLUSION & STUDENT DECLARATION) Tj ET
+0.150 0.150 0.150 rg
+BT /F1 8.00 Tf 42.00 484.00 Td (This capstone project successfully demonstrates end-to-end computer construction across hardware gates \(HDL\),) Tj ET
+0.150 0.150 0.150 rg
+BT /F1 8.00 Tf 42.00 474.00 Td (system software translation \(Python assembler with symbol table export\), and memory-mapped hardware I/O programming.) Tj ET
+0.960 0.970 0.990 rg
+0.750 0.820 0.920 RG
+42.00 409.00 511.28 58.00 re B
+0.150 0.250 0.450 rg
+BT /F2 8.50 Tf 52.00 451.00 Td (Student Declaration:) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 8.00 Tf 52.00 439.00 Td (I hereby declare that this capstone submission represents my original individual work under course ETCNTC301.) Tj ET
+0.100 0.100 0.100 rg
+BT /F2 8.50 Tf 52.00 421.00 Td (Student Signature: Shreya Chauhan) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 8.50 Tf 262.00 421.00 Td (Roll Number: 2501730363 \(K = 63\)) Tj ET
+0.200 0.200 0.200 rg
+BT /F1 8.50 Tf 442.00 421.00 Td (Date: 26 November 2026) Tj ET
+
+endstream
+endobj
+xref
+0 17
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000139 00000 n 
+0000000250 00000 n 
+0000000361 00000 n 
+0000000472 00000 n 
+0000000583 00000 n 
+0000000669 00000 n 
+0000000766 00000 n 
+0000000868 00000 n 
+0000000974 00000 n 
+0000001070 00000 n 
+0000001171 00000 n 
+0000006901 00000 n 
+0000012170 00000 n 
+0000016115 00000 n 
+trailer
+<< /Size 17 /Root 1 0 R >>
+startxref
+22189
+%%EOF

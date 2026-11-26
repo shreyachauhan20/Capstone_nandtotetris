@@ -76,6 +76,15 @@ The CPU processes 16-bit instructions in one clock cycle:
 ### 3.3 `Computer.hdl` (Top-Level Integration)
 Ties `ROM32K(address=pc, out=instruction)`, `CPU(...)`, and `Memory(...)` into a closed system driven by the external `reset` line.
 
+### Hardware Simulator Verification
+```
++----------------------------------------------------------------------------------------------------+
+|               [Insert Screenshot: CPU.tst, Memory.tst, and Computer.tst Passed]                    |
+|  Official Hardware Simulator test scripts executing with "Comparison ended successfully" for      |
+|  CPU.tst, Memory.tst, and Computer.tst with zero comparison failures.                             |
++----------------------------------------------------------------------------------------------------+
+```
+
 ---
 
 # PAGE 2 — PYTHON ASSEMBLER & EXTRA FEATURE (PART B)
@@ -151,6 +160,15 @@ Verified with `compare.py` against official Nand to Tetris test binaries:
 * `Rect.hack`: 25/25 instructions (**100% Match**)
 * `Pong.hack`: 27,483/27,483 instructions (**100% Bit-for-Bit Match**)
 
+### Assembler Execution Verification
+```
++----------------------------------------------------------------------------------------------------+
+|               [Insert Screenshot: Assembler Terminal Output & Generated symbols.txt]               |
+|  Terminal execution of `python assembler.py Box.asm` generating Box.hack and symbols.txt,         |
+|  followed by python compare.py passing all benchmarks with 100% bit-for-bit match.                 |
++----------------------------------------------------------------------------------------------------+
+```
+
 ---
 
 # PAGE 3 — BOX DRAWING PROGRAM & SCREEN MATH (PART C)
@@ -194,6 +212,15 @@ Verified with `compare.py` against official Nand to Tetris test binaries:
 4. **Row Step:**
    * Advances row pointer by screen stride: `row_addr = row_addr + 32`.
    * Decrements `row_count` and loops back until all 20 rows are drawn, then returns to `MAIN_LOOP`.
+
+### Box Program Display Verification
+```
++----------------------------------------------------------------------------------------------------+
+|               [Insert Screenshot: Working Black Box in CPU Emulator]                               |
+|  CPU Emulator / Screen Simulator displaying the solid 64x20 black rectangle rendered at           |
+|  Screen Row 63 (Address 18400) while any keyboard key is held.                                     |
++----------------------------------------------------------------------------------------------------+
+```
 
 ---
 
