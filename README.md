@@ -17,6 +17,13 @@ This repository contains the complete implementation for the Nand to Tetris I Ca
 
 ---
 
+## 🖥️ Screen Simulator Output
+![Hack Computer Screen Simulator](images/simulator_screenshot.png)
+
+*Interactive Hack Computer Screen Simulator rendering the box program with live CPU diagnostics and controls.*
+
+---
+
 ## 📐 Personal Parameter Calculations (K = 63)
 
 | Parameter | Formula | Value |
@@ -38,6 +45,8 @@ This repository contains the complete implementation for the Nand to Tetris I Ca
 ```text
 Capstone_nand/
 ├── README.md                          # Top-level project documentation
+├── images/
+│   └── simulator_screenshot.png       # Live simulator screenshot
 └── capstone/
     ├── assembler.py                   # Two-pass Hack Assembler in Python 3
     ├── Box.asm                        # Fully commented Hack Assembly source
