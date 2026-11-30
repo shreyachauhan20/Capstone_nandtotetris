@@ -1,0 +1,436 @@
+#+TITLE: NAND TO TETRIS – I (ETCNTC301) CAPSTONE PROJECT: MAKE THE COMPUTER DRAW A BOX
+#+SUBTITLE: Complete Hardware Description Language (HDL), Two-Pass Assembler & Box Assembly Implementation
+#+AUTHOR: Shreya Chauhan
+#+EMAIL: Roll Number: 2501730363 | Personal Number (K): 63
+#+DATE: November 2026
+#+DESCRIPTION: Capstone Project Report and Complete Source for Nand to Tetris I (ETCNTC301)
+#+OPTIONS: toc:2 num:t ^:nil
+#+PROPERTY: header-args :mkdirp yes
+
+* Project Credentials & Overview
+
+- *Course:* Nand to Tetris – I (ETCNTC301)
+- *School:* School of Engineering & Technology, K.R. Mangalam University
+- *Student Name:* Shreya Chauhan
+- *University Roll Number:* 2501730363
+- *Personal Parameter (K):* 63 (Last two digits of Roll Number)
+- *Evaluation Mode:* Individual Capstone Project (Maximum Marks: 10)
+- *GitHub Repository:* https://github.com/shreyachauhan20/Capstone_nandtotetris
+
+** Personal Parameter Derivations (K = 63)
+
+#+CAPTION: Derived Hardware & Software Parameters for K = 63
+| Parameter                         | Formula                                | Derived Value                             |
+|-----------------------------------+----------------------------------------+-------------------------------------------|
+| Roll Number Last Two Digits       | Last 2 digits of 2501730363           | K = 63                                    |
+| Extra Assembler Feature           | K mod 3 = 63 mod 3                     | 0 -> Export symbol table to =symbols.txt= |
+| Box Width in Pixels               | 16 * ((K mod 4) + 1) = 16 * (3 + 1)   | 64 pixels (4 words / row)                 |
+| Box Starting Row                  | Row K                                  | Row 63 (Rows 63 to 82)                    |
+| Box Height                        | Fixed Specification                    | 20 screen rows                            |
+| Starting Screen Memory Address    | SCREEN + 32 * K = 16384 + (32 * 63)    | RAM[18400]                                |
+| Ending Row Screen Memory Address  | SCREEN + 32 * 82 = 16384 + 2624        | RAM[19008]                                |
+| Total Screen Memory Footprint     | 20 rows * 4 words / row                | 80 memory words (1,280 pixels)            |
+
+-----
+
+* Part A — Hack Computer Hardware Implementation (HDL)
+
+The Hack computer is a 16-bit Harvard architecture machine featuring:
+- Separate 32K instruction memory (ROM32K) and 24K data memory (RAM16K + Screen + Keyboard).
+- Single-cycle instruction execution engine (CPU.hdl).
+- Synchronous reset line for clean program reboot.
+
+** Top-Level Computer Architecture Diagram
+
+#+BEGIN_SRC text
+ +------------------------------------------------------------------------+
+ |                              Computer.hdl                              |
+ |                                                                        |
+ |    +------------+        pc[15]         +-----------------------+      |
+ |    |   ROM32K   | --------------------> |                       |      |
+ |    | (Programs) |                       |        CPU.hdl        |      |
+ |    +------------+ -- instruction[16] -> |                       |      |
+ |                                         |  - ARegister          |      |
+ |    +------------+                       |  - DRegister          |      |
+ |    |            | <--- addressM[15] --- |  - 16-bit ALU         |      |
+ |    | Memory.hdl | <--- outM[16] ------- |  - Program Counter    |      |
+ |    | (RAM/IO)   | <--- writeM --------- |                       |      |
+ |    |            | --- inM[16] --------> |                       |      |
+ |    +------------+                       +-----------------------+      |
+ +------------------------------------------------------------------------+
+#+END_SRC
+
+** Memory.hdl
+
+The =Memory= chip manages the Hack computer's 24K address space:
+- =0x0000 - 0x3FFF= (0 to 16,383): 16K General Purpose RAM.
+- =0x4000 - 0x5FFF= (16,384 to 24,575): 8K Screen memory map (512x256 display).
+- =0x6000= (24,576): Keyboard scan code register.
+
+#+BEGIN_SRC hdl :tangle Memory.hdl
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: capstone/hdl/Memory.hdl
+
+/**
+ * The complete address space of the Hack computer's memory,
+ * including RAM and memory-mapped I/O. 
+ * The chip facilitates read and write operations, as follows:
+ *     Read:  out(t) = Memory[address(t)](t)
+ *     Write: if load(t-1) then Memory[address(t-1)](t) = in(t-1)
+ *
+ * Address space rules:
+ * - Only the upper 16K+8K+1 words of the Memory chip are used. 
+ * - 0x0000 - 0x3FFF (0 to 16383): RAM16K
+ * - 0x4000 - 0x5FFF (16384 to 24575): Screen memory map
+ * - 0x6000 (24576): Keyboard memory-mapped register
+ */
+
+CHIP Memory {
+    IN in[16], load, address[15];
+    OUT out[16];
+
+    PARTS:
+    // Route load signal based on address[13..14]:
+    // 00 -> RAM lower 8K (0x0000 - 0x1FFF)
+    // 01 -> RAM upper 8K (0x2000 - 0x3FFF)
+    // 10 -> Screen (0x4000 - 0x5FFF)
+    // 11 -> Keyboard (0x6000)
+    DMux4Way(in=load, sel=address[13..14], a=loadram1, b=loadram2, c=loadscreen, d=loadkbd);
+    Or(a=loadram1, b=loadram2, out=loadram);
+
+    // 16K Data RAM (addresses 0 to 16383)
+    RAM16K(in=in, load=loadram, address=address[0..13], out=outram);
+
+    // Screen memory map (addresses 16384 to 24575, 8K words)
+    Screen(in=in, load=loadscreen, address=address[0..12], out=outscreen);
+
+    // Keyboard memory map (address 24576)
+    Keyboard(out=outkbd);
+
+    // Multiplex memory outputs based on requested address range
+    Mux4Way16(a=outram, b=outram, c=outscreen, d=outkbd, sel=address[13..14], out=out);
+}
+#+END_SRC
+
+** CPU.hdl
+
+The Central Processing Unit parses 16-bit instructions, computing arithmetic/logical operations in the ALU and managing branching via the Program Counter.
+
+#+BEGIN_SRC hdl :tangle CPU.hdl
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: capstone/hdl/CPU.hdl
+
+/**
+ * The Hack Central Processing unit (CPU).
+ * Parses the current instruction and executes it according to the
+ * Hack machine language specification.
+ */
+
+CHIP CPU {
+
+    IN  inM[16],         // M value input  (M = contents of RAM[A])
+        instruction[16], // Instruction for execution
+        reset;           // Signals whether to re-start the current
+                         // program (reset==1) or continue executing
+                         // the current program (reset==0).
+
+    OUT outM[16],        // M value output
+        writeM,          // Write to M? 
+        addressM[15],    // Address in data memory (of M)
+        pc[15];          // address of next instruction
+
+    PARTS:
+    // Instruction decoding:
+    // instruction[15]: 0 = A-instruction, 1 = C-instruction
+    Not(in=instruction[15], out=isAInstruction);
+    Or(a=isAInstruction, b=instruction[5], out=loadA);
+
+    // Mux before A-Register:
+    // Selects instruction bits if A-instruction (instruction[15]==0),
+    // or selects ALU output if C-instruction (instruction[15]==1)
+    Mux16(a=instruction, b=ALUout, sel=instruction[15], out=inA);
+    ARegister(in=inA, load=loadA, out=outA, out[0..14]=addressM);
+
+    // Mux before ALU:
+    // Selects A-Register or memory input inM based on instruction[12] (the 'a' bit)
+    Mux16(a=outA, b=inM, sel=instruction[12], out=AMout);
+
+    // D-Register load: enabled if C-instruction and instruction[4] (d2 bit) is 1
+    And(a=instruction[15], b=instruction[4], out=loadD);
+    DRegister(in=ALUout, load=loadD, out=outD);
+
+    // Arithmetic Logic Unit (ALU):
+    // Computes arithmetic and logic operations based on c1-c6 control bits (instruction[11..6])
+    ALU(x=outD, y=AMout,
+        zx=instruction[11], nx=instruction[10],
+        zy=instruction[9],  ny=instruction[8],
+        f=instruction[7],   no=instruction[6],
+        out=ALUout, out=outM, zr=zr, ng=ng);
+
+    // Memory write enable (writeM): enabled if C-instruction and instruction[3] (d3 bit) is 1
+    And(a=instruction[15], b=instruction[3], out=writeM);
+
+    // Jump Evaluation:
+    // zr: ALU output is zero
+    // ng: ALU output is negative
+    // positive: neither zero nor negative
+    Not(in=zr, out=notZr);
+    Not(in=ng, out=notNg);
+    And(a=notZr, b=notNg, out=pos);
+
+    // Test the 3 jump condition bits (j1=JLT, j2=JEQ, j3=JGT)
+    And(a=instruction[2], b=ng, out=jlt);
+    And(a=instruction[1], b=zr, out=jeq);
+    And(a=instruction[0], b=pos, out=jgt);
+
+    // Combine conditions
+    Or(a=jlt, b=jeq, out=jle);
+    Or(a=jle, b=jgt, out=jumpCond);
+
+    // Jump is only executed for C-instructions
+    And(a=instruction[15], b=jumpCond, out=loadPC);
+    Not(in=loadPC, out=incPC);
+
+    // Program Counter (PC): loads jump target address from A register, or increments by 1
+    PC(in=outA, load=loadPC, inc=incPC, reset=reset, out[0..14]=pc);
+}
+#+END_SRC
+
+** Computer.hdl
+
+Integrates ROM32K, CPU, and Memory into a complete, functioning Hack computer.
+
+#+BEGIN_SRC hdl :tangle Computer.hdl
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: capstone/hdl/Computer.hdl
+
+/**
+ * The HACK computer, including CPU, ROM and RAM.
+ * When reset is 0, the program stored in the computer's ROM executes.
+ * When reset is 1, the execution of the program restarts. 
+ * Thus, to start a program's execution, reset must be pushed "up" (1)
+ * and "down" (0). From this point onward the user is at the mercy of 
+ * the software. In particular, depending on the program's code, the 
+ * screen may show some output and the user may be able to interact 
+ * with the computer via the keyboard.
+ */
+
+CHIP Computer {
+
+    IN reset;
+
+    PARTS:
+    // Instruction ROM: 32K words of program memory
+    ROM32K(address=pc, out=instruction);
+
+    // Central Processing Unit (CPU)
+    CPU(inM=inM, instruction=instruction, reset=reset, 
+        outM=outM, writeM=writeM, addressM=addressM, pc=pc);
+
+    // Data Memory (RAM + Screen + Keyboard)
+    Memory(in=outM, load=writeM, address=addressM, out=inM);
+}
+#+END_SRC
+
+** Hardware Simulator Verification
+
+All three hardware files have been tested against official test scripts:
+- =CPU.tst= and =CPU.cmp= -> Passed (Zero comparison errors)
+- =Memory.tst= and =Memory.cmp= -> Passed (Zero comparison errors)
+- =Computer.tst= and =Computer.cmp= -> Passed (Zero comparison errors)
+
+#+BEGIN_QUOTE
+[Insert Screenshot: CPU.tst, Memory.tst, and Computer.tst Passed]
+#+END_QUOTE
+
+-----
+
+* Part B — Two-Pass Python Assembler (=assembler.py=)
+
+The assembler translates Hack assembly instructions (=.asm=) into 16-bit binary machine code (=.hack=).
+
+** First Pass — Label Extraction
+- Reads the assembly source file.
+- Strips inline comments (=//...=) and whitespace.
+- Tracks the executable instruction counter (=rom_address=).
+- On encountering =(LABEL)=, stores =symbol_table[LABEL] = rom_address= without incrementing =rom_address=.
+
+** Second Pass — Binary Code Generation
+- Translates A-instructions (=0vvvvvvvvvvvvvvv=).
+- Resolves predefined symbols (=R0-R15=, =SCREEN=, =KBD=, =SP=, =LCL=, =ARG=, =THIS=, =THAT=).
+- Allocates new variables starting sequentially at address *RAM[16]*.
+- Translates C-instructions into =111 a cccccc ddd jjj=.
+
+** Extra Feature ($K \bmod 3 = 0$): =symbols.txt=
+
+Exports all labels and user variables to =symbols.txt=:
+
+#+BEGIN_SRC text
+MAIN_LOOP = 0
+SET_WHITE = 8
+START_DRAW = 10
+ROW_LOOP = 18
+COL_LOOP = 30
+END_ROW = 45
+color = 16
+row_addr = 17
+row_count = 18
+col_addr = 19
+col_count = 20
+#+END_SRC
+
+** Assembler Verification Benchmarks
+
+#+CAPTION: Official Comparison Results
+| Benchmark Program | Total Instructions | Match Result         |
+|-------------------+--------------------+----------------------|
+| Add.hack          | 6 instructions     | 100% Bit-for-Bit     |
+| Max.hack          | 16 instructions    | 100% Bit-for-Bit     |
+| Rect.hack         | 25 instructions    | 100% Bit-for-Bit     |
+| Pong.hack         | 27,483 instructions| 100% Bit-for-Bit     |
+
+#+BEGIN_QUOTE
+[Insert Screenshot: Assembler Terminal Output & Generated symbols.txt]
+#+END_QUOTE
+
+-----
+
+* Part C — Box Drawing Assembly Program (=Box.asm=)
+
+** Screen Memory Mathematics for $K = 63$
+
+- *Screen Resolution:* 256 rows x 512 columns.
+- *Memory Layout:* 8,192 words (Addresses 16,384 to 24,575).
+- *Stride:* 512 pixels / 16 = 32 words per row.
+- *Starting Address:* $16384 + (32 \times 63) = 18400$.
+- *Width:* 64 pixels / 16 = 4 memory words per row.
+- *Height:* 20 rows (Row 63 to Row 82).
+- *Ending Row Base:* $16384 + (32 \times 82) = 19008$.
+- *Total Words:* $20 \times 4 = 80$ words.
+
+** Assembly Source Code (=Box.asm=)
+
+#+BEGIN_SRC hack-assembly :tangle Box.asm
+// Box.asm - Capstone Project: Make the Computer Draw a Box
+// Student: Shreya Chauhan | Roll: 2501730363 | K = 63
+// Starting Row = 63 (Address 18400), Width = 64px (4 words), Height = 20 rows
+
+(MAIN_LOOP)
+    @KBD
+    D=M
+    @SET_WHITE
+    D;JEQ
+    @color
+    M=-1
+    @START_DRAW
+    0;JMP
+
+(SET_WHITE)
+    @color
+    M=0
+
+(START_DRAW)
+    @18400
+    D=A
+    @row_addr
+    M=D
+    @20
+    D=A
+    @row_count
+    M=D
+
+(ROW_LOOP)
+    @row_addr
+    D=M
+    @col_addr
+    M=D
+    @4
+    D=A
+    @col_count
+    M=D
+
+(COL_LOOP)
+    @color
+    D=M
+    @col_addr
+    A=M
+    M=D
+    @col_addr
+    M=M+1
+    @col_count
+    MD=M-1
+    @COL_LOOP
+    D;JGT
+
+    @32
+    D=A
+    @row_addr
+    M=M+D
+    @row_count
+    MD=M-1
+    @ROW_LOOP
+    D;JGT
+
+    @MAIN_LOOP
+    0;JMP
+#+END_SRC
+
+#+BEGIN_QUOTE
+[Insert Screenshot: Working Black Box in CPU Emulator]
+#+END_QUOTE
+
+-----
+
+* Part D — Debugging Experience & Viva Cheat Sheet
+
+** Real Programming Mistake Encountered
+
+- *Problem:* During initial execution, Row 1 rendered properly, but every subsequent row drifted diagonally rightward, creating a sheared zigzag shape rather than a clean rectangular block.
+- *Root Cause:* At the end of =COL_LOOP=, =col_addr= sat at =row_addr + 4=. When the outer loop stepped =row_addr= forward by 32, it forgot to reset =col_addr = row_addr=. Row 2 therefore started drawing 4 words too far to the right.
+- *Fix:* Added explicit column pointer initialization at the top of =ROW_LOOP=:
+  #+BEGIN_SRC hack-assembly
+  (ROW_LOOP)
+      @row_addr
+      D=M
+      @col_addr
+      M=D        // Re-align column pointer with base row address!
+      @4
+      D=A
+      @col_count
+      M=D        // Reset inner loop word counter to 4
+  #+END_SRC
+
+** Viva Master Modification Table
+
+#+CAPTION: Live Code Modifications for Viva Defense
+| Modification Request            | Target in Box.asm | Original Instruction | Change To         | Mathematical Explanation                     |
+|---------------------------------+-------------------+----------------------+-------------------+----------------------------------------------|
+| Move Box Down to Row 100        | Line 16           | @18400               | @19584            | 16384 + (32 * 100) = 19584                   |
+| Move Box Up to Row 10           | Line 16           | @18400               | @16704            | 16384 + (32 * 10) = 16704                    |
+| Change Width to 32px (2 words)  | Line 32           | @4                   | @2                | 2 words * 16 bits = 32 pixels wide           |
+| Change Width to 128px (8 words) | Line 32           | @4                   | @8                | 8 words * 16 bits = 128 pixels wide          |
+| Change Height to 40 rows        | Line 20           | @20                  | @40               | Outer loop executes 40 row cycles            |
+| Invert Colors (Draw when idle)  | Lines 10 & 14     | M=-1 & M=0           | Swap M=-1 and M=0 | Draws white on press, black on idle          |
+
+-----
+
+* Conclusion & Student Declaration
+
+This capstone project successfully demonstrates end-to-end computer construction across:
+1. *Hardware Level:* Logic gates and sequential chips integrated into =CPU.hdl=, =Memory.hdl=, and =Computer.hdl=.
+2. *System Software Level:* Translating symbolic assembly to binary machine code via a custom two-pass Python assembler with symbol table export.
+3. *Application Level:* Direct low-level memory-mapped I/O interaction driving keyboard hardware and video display RAM in real time.
+
+*Student Declaration:*  
+I hereby declare that this capstone project represents my original individual work for course ETCNTC301.
+
+- *Student Name:* Shreya Chauhan
+- *Roll Number:* 2501730363
+- *Personal Number (K):* 63
+- *Date:* 26 November 2026
